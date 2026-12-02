@@ -1,0 +1,57 @@
+<div class="loading-screen">
+    <div class="loading-screen-sign">
+        <center>
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24">
+                <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M12 6.99998C9.1747 6.99987 6.99997 9.24998 7 12C7.00003 14.55 9.02119 17 12 17C14.7712 17 17 14.75 17 12">
+                    <animateTransform attributeName="transform" attributeType="XML" dur="560ms" from="0,12,12" repeatCount="indefinite" to="360,12,12" type="rotate" />
+                </path>
+            </svg>
+        </center>
+        <div class="loading-screen-label footer-text">Downloading fonts</div>
+    </div>
+    
+</div>
+
+<style>
+    .loading-screen {
+        position: fixed;
+        width: 100vw;
+        height: 100vh;
+        background: black;
+    }
+
+    .loading-screen-sign {
+        width: fit-content;
+        height: fit-content;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 24px;
+        margin: auto;
+        margin-top: 45vh;
+    }
+
+    .loading-screen-label {
+        width: fit-content;
+    }
+</style>
+
+<script>
+    document.body.style.overflow = 'hidden';
+    document.fonts.ready.then(function() {
+        document.body.style.overflow = 'visible';
+        document.getElementsByClassName("loading-screen")[0].style = "display: none";
+    });
+    fetch('/counter-endpoint', {method: 'POST'})
+    .then(response => response.text())
+    .then(data => console.log(data))
+    .catch(error => console.error('error:', error));
+
+</script>
+
+<script src="/scripts/adminka.js"></script>
+
+<footer>
+    <div class="footer-text">© Pray 2025-2045</div>
+    <!--a href="https://ipv6now.com.au/" class="footer-text footer-text-colorinvert">НАХУЙ IPV4! БУДУЩЕЕ ЗА IPV6!</a-->
+</footer>

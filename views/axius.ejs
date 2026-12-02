@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/basic_headers') %>
+
+    <link rel="stylesheet" href="/styles/project-global.css">
+
+    <meta property="og:title" content="Embedded-операционка для esp8266 и esp32 с поддержкой дисплея SSD1306">
+    <meta property="og:description" content="Вообще это ядро, но DeepSeek разрешил мне называть это операционной системой">
+    <meta property="og:image" content="/media/random-images/7tv_clueless.webp">
+</head>
+<body>
+    <%- include('partials/head') %>
+
+    <div class="body-content">
+        <div class="overview">
+            <div class="overview-title">Axius-SHIMMER</div>
+            <div class="overview-description">
+                Embedded-операционка для esp8266 и esp32 с поддержкой дисплея SSD1306
+            </div>
+            <%- include('partials/github', { link: 'https://github.com/P-R-A-Y/Axius', center: true }) %>
+        </div>
+
+        <div class="project-description">
+            <div class="project-description-title">Описание</div>
+
+            <div class="description-body" id="contentContainer">
+                <div class="description-body-textblock">
+                    <div class="textblock-title">Основной функционал</div>
+                    <div class="textblock-text">
+                        Ядро, ну или же Embedded OS, созданое в результате фрагментации 3 версии Шиммера на 2 части. Изначально не подразумевалось, что оно будет использоваться в других проектах.<br>
+                        В целом оно представляет из себя ультралегкое ядро для микроконтроллеров, ориентированное на управление дисплеями SSD1306 с текстовым интерфейсом и обработку базовой периферии. Ядро берет на себя низкоуровневые операции, предоставляя упрощенный "API".<br>
+                        Главная задача Axius: дать максимальный функционал при наименьшем использовании RAM
+                    </div>
+                </div>
+            </div>
+            <div class="description-body-textblock">
+                <div class="textblock-title">Архитектура памяти</div>
+                <div class="textblock-text">Полноценная файловая система еще в разработке. Вместо нее реализована статическая система хранения параметров с жестким выделением памяти на этапе прошивки.<br>
+                Поддерживаемые типы данных: булевы значения, 8-битные целые числа, числа с плавающей точкой и статические массивы фиксированного размера. Динамическое выделение памяти не предусмотрено — все переменные существуют в рамках заранее определенных структур.</div>
+            </div>
+            <div class="description-body-textblock">
+                <div class="textblock-title">Управление процессами</div>
+                <div class="textblock-text">Ядро исполняет только одно активное приложение в каждый момент времени. Фоновая обработка возможна через привязку к глобальному циклу tick(). Мультизадачность отсутствует принципиально.</div>
+            </div>
+
+
+            <div class="description-body-textblock">
+                <div class="textblock-title">Работа с дисплеем</div>
+                <div class="textblock-text">
+                Реализован примитивный текстовый вывод с жесткими ограничениями:
+                <ol>
+                    <li>Максимальное количество строк: 7</li>
+                    <li>Отсутствие обработки переполнения текста</li>
+                    <li>Базовый интерфейс строится исключительно на списках (выбор пунктов вложенными меню)</li>
+                </ol>
+                Ну а впринципе то нихуя больше физически вывести на дисплей размером 128x64 не получится.
+                </div>
+            </div>
+
+            <div class="description-body-textblock">
+                <div class="textblock-title">Управление устройствами ввода</div>
+                <div class="textblock-text">Поддерживается работа с тремя физическими кнопками или одним энкодером. Ядро самостоятельно обрабатывает их состояние, предоставляя  упрощенные события (нажатие, поворот).</div>
+            </div>
+
+            <div class="description-body-textblock">
+                <div class="textblock-title">Обработка периферии</div>
+                <div class="textblock-text">
+                Включена базовая поддержка:
+                    <ol>
+                        <li>Низкоуровневая обработка WiFi фреймов</li>
+                        <li>Датчиков (гироскоп, термоментр, вольтметр)</li>
+                        <li>Панель задач с динамическими</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/hell') %>
+</body>
+</html>

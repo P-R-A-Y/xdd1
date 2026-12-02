@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/basic_headers') %>
+    
+    <link rel="stylesheet" href="/styles/system.css">
+
+    <meta property="og:title" content="Системный монитор">
+    <meta property="og:image" content="/media/random-images/7tv_HACKERMANS.webp">
+
+    <title>Состояние системы</title>
+</head>
+<body>
+    <%- include('partials/head') %>
+
+    <div class="body-content">
+        <span class="divider">Микропроцессы</span>
+        <div class="processes">
+            <%
+            if (services) {
+                services.sort((a, b) => {
+                    if (a.status === 'OK' && b.status !== 'OK') return -1;
+                    if (a.status !== 'OK' && b.status === 'OK') return 1;
+                    return 0;
+                }); %>
+                
+                <div class="processes-names">
+                    <% services.forEach(service => { %>
+                        <div class="process">
+                            <span class="process-shortcut">[ <span class="process-status-<%= service.status %>"><%= service.status %></span> ]</span>
+                            <span class="process-shortcut"><%= service.name.replace(/\..*$/, '') %></span>
+                        </div>
+                    <% }); %>
+                </div>
+
+                <div class="processes-descriptions">
+                    <% services.forEach(service => { %>
+                        <div class="process">
+                            <span class="process-description"><%= service.label %></span>
+                            <span class="process-description"><%= service.port?'Порт: '+service.port:'' %></span>
+                        </div>
+                    <% }); %>
+                </div>
+            <% } else { %>
+                unable to fetch processes data
+            <% } %>
+        </div>
+        
+        <span class="divider">Устройства</span>
+        <div class="devices">
+            <% devices.forEach(dev => { %>
+                <%
+                let devStatus = "", devStatusSymbol = "";
+                
+                if (dev.status == 1) {
+                    devStatus = "active";
+                    devStatusSymbol = "*";
+                } else if (dev.status == 2) {
+                    devStatus = "dead";
+                    devStatusSymbol = "x";
+                } else {
+                    devStatus = "unknown";
+                    devStatusSymbol = "?";
+                }
+                %>
+                <div class="device">
+                    <div class="device-info">
+                        <div class="device-info-name"><%= dev.name %></div>
+                        <div class="device-info-more">
+                        <div class="device-info-more-data"><%= dev.ip %></div>
+                        <div class="device-info-more-data">status: <%= devStatus %></div>
+                        </div>
+                        <% if (dev.description) { %>
+                        <div class="device-info-description"><%= dev.description %></div>
+                        <% } %>
+                    </div>
+                    <div class="device-status device-status-<%= devStatus %>">
+                        <%= devStatusSymbol %>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    </div>
+
+    <%- include('partials/hell') %>
+</body>
+</html>

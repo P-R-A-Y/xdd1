@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/basic_headers') %>
+
+    <link rel="stylesheet" href="/styles/project-global.css">
+
+    <meta property="og:title" content="Сторонние проекты">
+    <meta property="og:description" content="Провальные, постыдные и рабочие, но не достойные основного фокуса внимания работы.">
+    <meta property="og:image" content="/media/random-images/5opka.gif">
+
+    <title>Трешбокс</title>
+</head>
+<body>
+    <%- include('partials/head') %>
+
+    <div class="body-content">
+        <div class="overview">
+            <div class="overview-title">Сторонние проекты</div>
+            <div class="overview-description">
+                Провальные, постыдные или рабочие, но не достойные основного фокуса внимания работы. Фотки прилагаются<br><br>!Статьи еще не готовы!
+            </div>
+        </div>
+
+        <div class="project-description">
+            <div class="description-body" id="contentContainer">
+                <section class="description-body-textblock" id="axiusdashboard">
+                    <div class="textblock-title">Axius-Dashboard</div>
+                    <div class="textblock-text">
+                        Грубо говоря настольные часы, которые показывают информацию о текущей сети. Микроконтроллер — esp8266, ядро — Axius.<br>
+                        Вот короткий список информации которую умеет показывать сие устройство:
+                        <ol>
+                            <li>Дата, время, шкала окончания месяца</li>
+                            <li>Нагрузка на железо домашнего сервера</li>
+                            <li>Данные о потреблении сетевого трафика</li>
+                            <li>Данные о подключении (ipv4/6, аптайм соединения, мак адрес)</li>
+                            <li>Информация о работе моего приватного майнкрафт сервера.</li>
+                        </ol>
+                        Принцип работы: 
+                        Для каждой задачи выделена своя "доска". Доски переключаются раз в 4 секунды. Код обработки запросов насколько легкий, чтобы паузы для обработки незаметны вообще.<br>
+                        Корпус сделан из скрепок сплавленых припоем, микроконтроллер и модули соединены методом навесного монтажа. Корпус выступает в качестве минусовой линии.<br>
+                        История создания:<br>
+                        У меня валялась ненужная нода которая была в полумертвом состоянии в связи с тем что попала под воду и не годилась для использования, а выкидывать было жалко. На мысль о создании меня сподвигли пикчи из пинтереста с какими то хуйнями, сделанными на голых esp8266 навесным монажом под стиль спутников. Взял я значит ноду, почистил пару окисленных контактов чтобы хотябы дисплей подключить. Для изготовления супер эстетик💅 корпуса, нужна была проволока 0.8мм, но дома к сожалению ее небыло, пришлось заюзать креативчик и раскусать ненужные скрепки. Изза их толщины (~2мм) вышло вообще не так как на референсе, но мне всеравно нравится.<br>
+                        Через какое то время, я решил добавить к нему датчик температуры и влажности, а так же сенсорную кнопку. Выбор именно сенсорной кнопки сделан не просто так. Он обусловлен тем, что для нажатия обычной тактовой кнопки требовалось усилие, сила толчка которого превышала вес самого устройства. А поскольку у esp8266 есть аналоговый пин, сразу возникла идея с сенсорной кнопкой, определяющей нажате за счет токопроводящих свойств кожи.<br>
+                        По задумке эта кнопка должна была работать так:
+                        <ol>
+                            <li>1 клик - моментальное переключение доски</li>
+                            <li>зажатие - пауза цикла автоскролла досок</li>
+                            <li>2 клика - выход в меню</li>
+                            <li>3 клика - моментальный сигнал перезагруки для основного сервера</li>
+                        </ol>
+                        Но в моменте мне стало лень писать код для нее, и я забил. А в ходе использования оказалось что не особо она и нужна. Поэтому теперь кнопка остается просто рудиментарной пристройкой к корпусу, служащей больше в декоративных целях
+                    </div>
+
+                    <%- include('partials/github', { link: 'https://github.com/P-R-A-Y/Axius-Dashboard', center: false }) %>
+
+                    <div class="textblock-image-pack">
+                        <img class="textblock-image zoomable" src="/media/sideprojects/axiusdash.webp" />
+                        <img class="textblock-image zoomable" src="/media/sideprojects/axiusdash1.webp" />
+                    </div>
+                </section>
+
+                <section class="description-body-textblock" id="axiusled">
+                    <div class="textblock-title">Axius-LED</div>
+                    <div class="textblock-text">
+                        Просто светодиодная лента под управлением самописного контроллера. Прошивка микроконтроллера базируется на ядре Axius.<br>
+                        Не то чтобы за этой разработкой стояла какая то крутая история, просто я модернизировал свой стол, (прикрутив? присверлив?) к нему 2 полки, для радиодеталей и эти полки сильно ограничивали освещение самого стола. Я решил использовать именно ргб ленту, а не обычные монохромные светодиоды, просто так, ради интереса. Естественно цвет и яркость регулируются. Есть 3 режима:<br>
+                        Простой — можно регулировать только яркость и температуру.<br>
+                        Детальный — можно регулировать яркость и цвет. А еще есть кнопка рандомного цвета.<br>
+                        Поинтер — можно зажигать определенный участок ленты. Ширина и позиция участка регулируется. Яркость и температура тоже.<br>
+                        Дисплей выключается после 30 сек неактивности, чтобы не выжигать пиксели<br>
+                        В целом получилось прикольно. Фотки прилагаются
+                    </div>
+
+                    <%- include('partials/github', { link: 'https://github.com/P-R-A-Y/Axius-LED', center: false }) %>
+
+                    <div class="textblock-image-pack">
+                        <img class="textblock-image zoomable" src="/media/sideprojects/rgb0.webp" />
+                        <img class="textblock-image zoomable" src="/media/sideprojects/rgb1.webp" />
+                        <img class="textblock-image zoomable" src="/media/sideprojects/rgb2.webp" />
+                        <img class="textblock-image zoomable" src="/media/sideprojects/rgb3.webp" />
+                    </div>
+                </section>
+
+                <section class="description-body-textblock" id="nitwshimeji">
+                    <div class="textblock-title">Shimeji по игре Night In The Woods</div>
+                    <div class="textblock-text">
+                        Если что shimeji это просто бегающий по твоей рабочей области винды персонаж. Как тамагочи, но всегда на экране, и не создает дополнительного окна программы.<br>
+                        Тогда мне это казалось чем то прикольным, но щас подмечаю как же криво оно сделано. Хуево обрезанные текстуры, баги и "рваные" анимации.<br>
+                        В любом случае, вот небольшое описание: из персонажей доступны только May и Gregg. Они умеют бегать по низу экрана, а так же лазить по стенкам и по верхней части. Могут иногда взаимодействовать друг-с-другом. И еще их можно свободно перетаскивать или вызвать конкретный сценарий для каждого через контекстное меню.<br>
+                        Я даже уместил всю программу в 1 exe файл, чтобы можно было его закинуть в автозагрузку. Позднее хотел сделать так, чтобы когда втыкаешь флешку в винду, на ней запускается автозагрузочный скрипт, загружающий этот экзешник. Но в винде это давно пофикшено.<br>
+                        Если бы я тогда только знал про Bad-usb, может бы что то да и вышло
+                    </div>
+                    <%- include('partials/github', { link: 'https://github.com/P-R-A-Y/NITW-Shimeji', center: false }) %>
+                    <img class="textblock-image zoomable" src="/media/sideprojects/nitwshimeji.webp" />
+                </section>
+
+                <section class="description-body-textblock" id="easyrtp">
+                    <div class="textblock-title">Easy RTP</div>
+                    <div class="textblock-text">
+                        Плагин для серверов майнкрафт на ядре bukkit для настраиваемой рандомной телпортации.<br>
+                        Это был мой первый в жизни плагин, так что он не особо навороченый. Делал просто чтобы лучше изучить яп Java.
+                    </div>
+                </section>
+
+                <section class="description-body-textblock" id="nrnn">
+                    <div class="textblock-title">Number Recognition Neural Network</div>
+                    <div class="textblock-text">
+                        Мои попытки в познание устройства работы нейросетей. И кстати вполне себе успешные.<br>
+                        Как минимум у меня теперь есть программа для распознания рукописных чисел.<br>
+                        Как максимум я получил самые низкоуровневые знания о работе нейросетей.
+                    </div>
+                    <%- include('partials/github', { link: 'https://github.com/P-R-A-Y/number-recognize-neural-network', center: false }) %>
+                    <img class="textblock-image zoomable" src="/media/sideprojects/nrnn.webp" />
+                </section>
+
+                <section class="description-body-textblock" id="rover">
+                    <div class="textblock-title">Ровер с управлением по WiFi</div>
+                    <div class="textblock-text">
+                        14.06.23. Мой первый опыт работы с микроконтроллерами типа arduino. Тут больше инженерная работа, нежели программистская, так как весь код за меня (на тот момент полного нуба в c++) написал чатгпт.
+                    </div>
+                    <img class="textblock-image zoomable" src="/media/sideprojects/rover_start.webp" />
+                    <div class="textblock-text">
+                        Суть была в том, чтобы собрать ровер, используя только те детали, которые найду у себя в комнате. Ничего не докупая.<br>
+                        Основой стала esp8266, а arduino nano выступала в качестве конвертера уровней для драйвера моторов.<br>
+                        Осноной двигатель: мотор из шуруповерта пропущеный через понижающий редуктор сделаный из рандомных пластиковых шестерней. А рулит ровер за счет ниточного механизма, управляемого моторчиком от привода для касет из магнитолы.<br>
+                        Аккумулятор - 2 пачки по 4 аккумулятора 1.2в, соединенные паралельно.
+                    </div>
+                    <div class="textblock-image-pack">
+                        <img class="textblock-image zoomable" src="/media/sideprojects/rover_reductor.webp" />
+                        <img class="textblock-image zoomable" src="/media/sideprojects/rover_steer.webp" />
+                    </div>
+                    <div class="textblock-text">
+                        Результат оказался полной хуйней. Он тупо не мог нормально ехать изза слабого понижающего редуктора. По итогу я бомбанул, все нахуй разломал, а потом разобрал на простейшие элементы.<br>
+                        Фото за секунду до.....
+                    </div>
+                    <img class="textblock-image zoomable" src="/media/sideprojects/rover_before_kill.webp" />
+                </section>
+
+                <section class="description-body-textblock" id="drone">
+                    <div class="textblock-title">Дрон</div>
+                    <div class="textblock-text">
+                        
+                    </div>
+                </section>
+
+                <section class="description-body-textblock" id="speedometer">
+                    <div class="textblock-title">Вело-спидометр</div>
+                    <div class="textblock-text">
+                        
+                    </div>
+                </section>
+
+                <section class="description-body-textblock" id="fmtransmitter">
+                    <div class="textblock-title">Радио-трансмиттер</div>
+                    <div class="textblock-text">
+                        
+                    </div>
+                </section>
+
+                <section class="description-body-textblock" id="lilflopp">
+                    <div class="textblock-title">Lil-Flopp</div>
+                    <div class="textblock-text">
+                        Этого бота можно смело назвать одним из самых успешных моих проектов, если не знать что у него под капотом.<br>
+                        Бот 3-го поколения, созданый изначально чисто для серверов БСДО(РСА) и АБС(Рекрут). Код базировался(ctrl+c ctrl+v) на роботе долбоебе.<br>
+                        Позже был очищен от профанаций и странных надписей, красиво оформлен и выведен на публику в виде антикраш-автомод-бота.<br>
+                        В какой то момент у меня получилось пропушить его на 100 серверов и подать заявку на верификацию и получение галочки. Но мне забанили акк к которому был привязан этот бот. И все труды прошли на смарку.<br>
+                        Да, я бы мог создать нового бота, начать пиарить его на сервере старого, но кто я такой, чтобы так унижаться изза какого то бана? Мне че делать нехуй? Тем более к моменту бана на носу назревала <a class="textblock-text-inlinelink" href="https://tokenator.pray-xdd.ru">годная темка</a>, похлеще какого то там бота.
+                        
+                    </div>
+                </section>
+
+                <section class="description-body-textblock" id="botdolboeb">
+                    <div class="textblock-title">"Робот долбоеб"</div>
+                    <div class="textblock-text">
+                        
+                    </div>
+                </section>
+
+                <section class="description-body-textblock" id="ukrainianrobot">
+                    <div class="textblock-title">Украинский робот</div>
+                    <div class="textblock-text">
+                        Мой первый дискорд-бот. Был создан в 2020м году. Название связано с тупым мемом, ничего политического. Код к сожалению был утерян, вместе с умершим жестким диском. Ну атм всеравно небыло ничего интересного
+                    </div>
+                </section>
+
+                <section class="description-body-textblock" id="ppfunbot">
+                    <div class="textblock-title">Бот для pixelplanet.fun</div>
+                    <div class="textblock-text">
+                        Простой бот для pixelplanet, умеет зполнять указанную область одним цветом. Учитывает кулдауны, капчи, загриференные пиксели. С текущей версией сайта наверно уже не работает.<br>
+                        Осторожно! Говнокод в исходниках! Убедительная просьба использовать респиратор и икону пресвятой девы марии
+                    </div>
+                    <%- include('partials/github', { link: 'https://github.com/P-R-A-Y/ppfun-bot', center: false }) %>
+                </section>
+
+                <section class="description-body-textblock" id="putlervijivalovo">
+                    <div class="textblock-title">Приватный майнкрафт сервер</div>
+                    <div class="textblock-text">
+                        Приватный сервер для меня и моего друга путлёра.<br>Создан еще в 23 году, живет досихпор. Правда сейчас там тупо нечего делать. Там есть база с кучей свастонов и локальных рофлов, фермы жителей, хрюней и железа. Помимо всего там построены легендарные дома из анти-грифер шоу. Скрины базы ниже
+                    </div>
+                </section>
+
+                <section class="description-body-textblock" id="mcbot">
+                    <div class="textblock-title">MC bot</div>
+                    <div class="textblock-text">
+                        
+                    </div>
+                </section>
+
+                <section class="description-body-textblock" id="ultimatebotner">
+                    <div class="textblock-title">Ultimate BotNet</div>
+                    <div class="textblock-text">
+                        
+                    </div>
+                </section>
+
+                <section class="description-body-textblock" id="wurstrepack">
+                    <div class="textblock-title">Читы для #СП и #СПмини</div>
+                    <div class="textblock-text">
+                        
+                    </div>
+                </section>
+
+                <section class="description-body-textblock" id="crashbots">
+                    <div class="textblock-title">15+ разных краш ботов для дискорда</div>
+                    <div class="textblock-text">
+                        
+                    </div>
+                </section>
+
+                <section class="description-body-textblock" id="samp">
+                    <div class="textblock-title">SAMP Packet Emulator</div>
+                    <div class="textblock-text">
+                        Когда то мечтал сделать свой ботнет на серверах Аризоны РП, но в интернете вообще нигде нет ни документаций самп протокола ни опенсурс ракботов. Пытался сам зареверсить траффик, но вышла какая то не рабочая хуйня.<br>
+                        Жалко потраченного месяца
+                    </div>
+                </section>
+
+                <section class="description-body-textblock" id="tfisthisshi">
+                    <div class="textblock-title">"main4len raid nigga soft541488" Да-да, прям так и называется</div>
+                    <div class="textblock-text">
+                        Очередной боттер майнкрафт серверов, сделаный на mineflayer-python.<br>
+                        Умел автоматически парсить сервера с мониторингов и рейдить их. Но сами понимаете какой это костыль когда библиотека для JavaScript'а запускается через язык python, еще и для каждого бота выделяется отдельный субпроцессор. Это настолько убогое решение, что нормальными слвоами не описать. Но тем не мене, эта штука приносила по 5-10 человек в день на наш тогдашний дискорд сервер.
+                    </div>
+                </section>
+
+                <section class="description-body-textblock" id="pizdecrpgithubio">
+                    <div class="textblock-title">Pizdec-RP.github.io</div>
+                    <div class="textblock-text">
+                        Самый первый сайт посвященный ПКССМу.<br>
+                        Сделан абсолютно бездано, зато содержит архивную инфу связанную с сервером
+                    </div>
+                    <div class="textblock-image-pack">
+                        <img class="textblock-image zoomable" src="/media/sideprojects/pkssmsite0.webp" />
+                        <img class="textblock-image zoomable" src="/media/sideprojects/pkssmsite1.webp" />
+                    </div>
+                </section>
+
+                <section class="description-body-textblock" id="gachilifebots">
+                    <div class="textblock-title">GachiLife.ru ферма ботов</div>
+                    <div class="textblock-text">
+                        Гачи-лайф. Не игра для детей-аутистов "гача-лайф", а кликер про крепкую мужскую дружбу.<br>
+                        В 21 году этот сайт жестко хайпанул в тиктоке, ну я зашел и чет затянуло. Там была возможность передавать деньги между аккаунтами и я решил это автоматизировать. Дошло даже до того что моя программа умела предсказывать казино работающего по принципу орел/решка. Блять пытаться предсказывать чистый рандом при помощи алгоритма это конечно вершина гениальности, но ведь оно работало. Тогда меня это сподвигло на мысль о том что я могу наебывать реальное казино, но сам понимаешь, это немного не так работает).
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/hell') %>
+</body>
+<script src="/scripts/imagezoom.js"></script>
+</html>

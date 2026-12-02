@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/basic_headers') %>
+    
+    <link rel="stylesheet" href="/styles/sitemap.css">
+
+    <meta property="og:title" content="Карта сайта">
+    <meta property="og:description" content="Список соседей по серверу">
+    <meta property="og:image" content="/media/random-images/7tv_agakak.webp">
+
+    <title>Карта сайта</title>
+</head>
+<body>
+    <%- include('partials/head') %>
+
+    <div class="body-content">
+        <div class="records">
+            <% map.forEach(record => { %>
+                <a href="<%= record.url %>" class="record">
+                    <div class="record-point">•</div>
+                    <% if (record.name) { %>
+                        <div class="record-name">./<%= record.name %></div>
+                    <% } %>
+                    <% if (record.description) { %>
+                        <div class="record-description"><%= record.description %></div>
+                    <% } %>
+                </a>
+            <% }); %>
+        </div>
+    </div>
+
+    <%- include('partials/hell') %>
+</body>
+</html>

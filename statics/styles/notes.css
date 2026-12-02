@@ -1,0 +1,158 @@
+#dragme {
+    position: fixed;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+
+    height: fit-content;
+}
+
+.notes {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 12px;
+    position: relative;
+
+    width: fit-content;
+    max-width: 100%;
+    margin: 20vh auto 0 auto;
+}
+
+.note a {
+    word-wrap: break-word;
+}
+
+.notes-closed {
+    width: fit-content;
+    margin: 30vh auto auto auto;
+    font-size: 32px;
+    padding: 16px;
+    text-align: center;
+    border-style: dashed;
+    border-color: var(text-color);
+    border-width: 6px;
+}
+
+.note {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 90%;
+    max-width: 480px;
+
+    border: 3px solid var(--text-color);
+
+    padding: 40px 16px 20px 16px;
+    margin: 0 auto;
+}
+
+.note-image {
+    max-width: min(100%, 460px);
+    width: auto;
+    min-width: 140px;
+
+    height: auto;
+    max-height: 400px;
+
+    object-fit: contain;
+    display: block;
+
+    margin: 0 auto;
+}
+
+.note-img-pack {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    flex: 1;
+    gap: 20px;
+    justify-content: space-around;
+}
+
+.note-text-def {
+    font-size: 18px;
+}
+
+.note-text-center {
+    font-size: 18px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.note-header {
+    display: flex;
+    flex-direction: row;
+    position: absolute;
+    top:0;
+    left:0;
+}
+
+.note-date, .note-type {
+
+    font-size: 16px;
+    font-weight: 400;
+    text-decoration: none;
+
+    color: var(--background-color);
+    background: var(--text-color);
+
+    width: fit-content;
+    padding: 0 4px;
+}
+
+.notes-parameters {
+    width: fit-content;
+    height: fit-content;
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    margin: 0 0 0 auto;
+}
+
+.notes-parameter {
+    height: 16px;
+    font-size: 14px;
+    margin: auto;
+}
+
+.notes-parameters-nsfw {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+}
+
+.notes-parameters-nsfw-button {
+    border: solid 1px var(--text-color);
+    width: 16px;
+    height: 16px;
+    display: flex;
+}
+
+.notes-parameters-nsfw-button-checkmark {
+    width: 12px;
+    height: 12px;
+    margin: auto;
+    background-color: var(--text-color);
+}
+
+.nsfw-note {
+    display: none;
+}
+
+
+@media (max-width: 560px) {
+    .note-text-def {
+        font-size: 16px;
+        font-weight: 300;
+    }
+
+    .note-text-center {
+        font-size: 16px;
+        font-weight: 300;
+    }
+
+    .note {
+        padding: 24px 12px 12px 12px;
+    }
+}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/basic_headers') %>
+
+    <link rel="stylesheet" href="/styles/project-global.css">
+
+    <meta property="og:title" content="Shimmer - WiFi джаммер с плюшками">
+    <meta property="og:description" content="Карманный хаос aka устройство, которое знает о твоем Wi-Fi больше, чем сам роутер">
+    <meta property="og:image" content="/media/random-images/7tv_HACKERMANS.webp">
+</head>
+<body>
+    <%- include('partials/head') %>
+
+    <div class="body-content">
+        <div class="overview">
+            <div class="overview-title">Axius-SHIMMER</div>
+            <div class="overview-description">
+                Карманный хаос aka устройство, которое знает о твоем Wi-Fi больше, чем сам роутер
+            </div>
+            <%- include('partials/github', { link: 'https://github.com/P-R-A-Y/Axius-Shimmer', center: true }) %>
+        </div>
+
+        <div class="subpages">
+            <div id="sp_button_desc" onclick="pickDescription();" class="subpage subpage-selected">Описание</div>
+            <div id="sp_button_devlog" onclick="pickDevlog();"    class="subpage">Dev-лог</div>
+            <div id="sp_button_galery" onclick="pickGalery();"    class="subpage">Галерея</div>
+        </div>
+
+        <div class="project-galery">
+            
+        </div>
+
+        <div class="project-devlogs">
+            
+        </div>
+
+        <div class="project-description">
+            <div class="project-description-title">Что это?</div>
+
+            <div class="description-body-textblock">
+                <div class="textblock-text">
+                    Shimmer — это швейцарский нож из области диджитал-атак на окружающие нас каждый день умные(тупые) устройства. Под капотом ультралегкая, но эффективная прошивка, способная на:
+                    <ul>
+                        <li>Спам фейковыми точками доступа</li>
+                        <li>Деаутентификацию устройств в радиусе ~50м</li>
+                        <li>Взлом домофонов</li>
+                        <li>Управление большинством техники с ИК-портом</li>
+                        <li>И несколько других приколях</li>
+                    </ul>
+                    И все это помещается в корпус, размером меньше чем пачка сиг.
+                </div>
+            </div>
+
+
+            <div class="project-description-title">Доступные режимы</div>
+
+            <div class="description-body-textblock">
+                <div class="textblock-text">
+                    Полный список режимов (в шиммере они называются "моды") с описанием их функционала. *приписка "Axius-" означает, что режим принадлежит ядру.
+                    <ol>
+                        <li>System — настройки системы (память, модули, шрифт, подсветка, дебаг)</li>
+                        <li>Axius-Link — Внутренний протокол ядра Axius. Работает поверх WiFi. Т.е. использует заголовки обычный WiFi фреймов, для обхода ограничений esp8266, при этом формат передаваемых данных свой</li>
+                        <li>Mass Extermination — режим который запускает деаутентификацию и спам одновременно</li>
+                        <li>Deauther — выборочный деаутентификатор WiFi устройств. Главная фишка: вывод подробной информации о WiFi сети</li>
+                        <li>Singe Beacon spam — спам точками доступа с одинаковыми именами</li>
+                        <li>Multiple Beacon spam — спам точками доступа с разными именами</li>
+                        <li>Beacon faker — клонирование видимых точек доступа</li>
+                        <li>GeoMap — виртуальная карта меток. Работает при помощи NEO-6M-GPS модуля</li>
+                        <li>Flashlight — фонарик и лазер с настраиваемой яркостью</li>
+                        <li>Remote control — универсальный инфракрасный пульт</li>
+                        <li>IButton key manager — менеджер ключей для домофонов</li>
+                        <li>Level — виртуальный уровень</li>
+                        <li>Oscilloscope — Осциллограф для блуждающих токов, коронных разрядов и прочей статики в воздухе</li>
+                        <li>PET — нейротамагочи. База всех версий Шиммера. Исходник в открытом доступе есть, но кода для петов не дам</li>
+                        <li>Axius-About — Автогенерируемое описание девайса</li>
+                        <li>Axius-Disk — улучшенная версия файловой системы. В стадии разработки</li>
+                    </ol>
+                </div>
+            </div>
+
+
+            <div class="project-description-title">История создания</div>
+
+            <div style="display: flex; flex-direction: row; flex-wrap: wrap; margin: 0 auto; gap: 20px;">
+                <div class="select-wrapper-title">Выбери версию:</div>
+                <div class="select-wrapper">
+                    <select name="Versions" id="versionSelector" class="description-versions">
+                        <option value="5_8266" selected>v5-8266</option>
+                        <option value="4_1">v4.1</option>
+                        <option value="4">v4</option>
+                        <option value="3">v3</option>
+                        <option value="2">v2</option>
+                        <option value="1">v1</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="description-body" id="contentContainer">
+                
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/hell') %>
+</body>
+<script>
+function pickDescription() {
+    document.querySelector(".project-description").style = "display: flex;";
+    document.querySelector(".project-devlogs").style = "display: none;";
+    document.querySelector(".project-galery").style = "display: none;";
+
+    sp_button_desc.classList.add("subpage-selected");
+    sp_button_devlog.classList.remove("subpage-selected");
+    sp_button_galery.classList.remove("subpage-selected");
+}
+
+let devlogLoaded = false;
+let devlogData = "";
+async function pickDevlog() {
+    document.querySelector(".project-description").style = "display: none;";
+    document.querySelector(".project-devlogs").style = "display: flex;";
+    document.querySelector(".project-galery").style = "display: none;";
+
+    sp_button_desc.classList.remove("subpage-selected");
+    sp_button_devlog.classList.add("subpage-selected");
+    sp_button_galery.classList.remove("subpage-selected");
+
+    if (devlogLoaded) {
+        document.querySelector(".project-devlogs").innerHTML = `<div class="devlog-road"></div>`+devlogData;
+    } else {
+        document.querySelector('.project-devlogs').innerHTML = `<%- include('partials/loader') %>`;
+        try {
+            const response = await fetch(`/get-shimmer-devlog-content`);
+            devlogData = await response.text();
+            devlogLoaded = true;
+            document.querySelector(".project-devlogs").innerHTML = `<div class="devlog-road"></div>`+devlogData;
+        } catch (error) {
+            console.error('Ошибка:', error);
+            document.querySelector('.project-devlogs').innerHTML = '<p>Ошибка загрузки</p>';
+        }
+    }
+}
+
+let galeryLoaded = false;
+let galeryData = "";
+async function pickGalery() {
+    document.querySelector(".project-description").style = "display: none;";
+    document.querySelector(".project-devlogs").style = "display: none;";
+    document.querySelector(".project-galery").style = "display: flex;";
+
+    sp_button_desc.classList.remove("subpage-selected");
+    sp_button_devlog.classList.remove("subpage-selected");
+    sp_button_galery.classList.add("subpage-selected");
+
+    if (galeryLoaded) {
+        document.querySelector(".project-galery").innerHTML = galeryData;
+    } else {
+        document.querySelector('.project-galery').innerHTML = `<%- include('partials/loader') %>`;
+        try {
+            const response = await fetch(`/get-shimmer-galery-content`);
+            galeryData = await response.text();
+            galeryLoaded = true;
+            document.querySelector(".project-galery").innerHTML = galeryData;
+        } catch (error) {
+            console.error('Ошибка:', error);
+            document.querySelector('.project-galery').innerHTML = '<p>Ошибка загрузки</p>';
+        }
+    }
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+    try {
+        const response = await fetch(`/get-shimmer-version-content?version=${versionSelector.value}`);
+        const html = await response.text();
+        
+        versionCache[versionSelector.value] = html;
+        
+        document.getElementById('contentContainer').innerHTML = html;
+    } catch (error) {
+        console.error('Ошибка:', error);
+        document.getElementById('contentContainer').innerHTML = '<p>Ошибка загрузки</p>';
+    }
+});
+
+const versionCache = {}; 
+/*{ "4.1": "<html>...</html>" }*/
+
+document.getElementById('versionSelector').addEventListener('change', async function() {
+    const version = this.value;
+    if (versionCache[version]) {
+        document.getElementById('contentContainer').innerHTML = versionCache[version];
+        return;
+    }
+    document.getElementById('contentContainer').innerHTML = `<%- include('partials/loader') %>`;
+    try {
+        const response = await fetch(`/get-shimmer-version-content?version=${version}`);
+        const html = await response.text();
+        versionCache[version] = html;
+        document.getElementById('contentContainer').innerHTML = html;
+    } catch (error) {
+        console.error('Ошибка:', error);
+        document.getElementById('contentContainer').innerHTML = '<p>Ошибка загрузки</p>';
+    }
+});
+</script>
+<script src="/scripts/imagezoom.js"></script>
+</html>

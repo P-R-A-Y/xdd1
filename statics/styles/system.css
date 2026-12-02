@@ -1,0 +1,195 @@
+.divider {
+    margin: 38px auto 0 auto;
+    font-family: "Tektur";
+    font-weight: 500;
+    font-size: 28px;
+    width: fit-content;
+}
+
+
+
+.processes {
+    margin: 36px auto 0 auto;
+    width: fit-content;
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+}
+
+.process {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    height: 21px;
+}
+
+.process span {
+    margin: auto 0;
+}
+
+.processes-names {
+    display: flex;
+    flex-direction: column;
+}
+
+.processes-descriptions {
+    display: flex;
+    flex-direction: column;
+}
+
+.process-shortcut {
+    font-family: "Tektur";
+    font-weight: 600;
+    word-spacing: 10px;
+    font-size: 16px;
+}
+
+.process-description {
+    font-family: "Rubik";
+    font-size: 16px;
+}
+
+.process-status-OK {
+    color: var(--good-color);
+}
+
+.process-status-DEAD {
+    color: var(--bad-color);
+}
+
+
+
+
+.devices {
+    gap: 18px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    width: 100%;
+    /*max-width: 900px;*/
+    margin: 36px auto;
+    justify-content: space-evenly;
+}
+
+.device {
+    width: 400px;
+    border: 3px solid var(--text-color);
+    text-decoration: none;
+    color: var(--text-color);
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    /*position: relative;*/
+    padding: 16px 21px;
+
+    background: transparent;
+
+    justify-content: space-between;
+}
+
+.device-info-name {
+    width: fit-content;
+    height: fit-content;
+    font-family: "Tektur";
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.device-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.device-info-description {
+    font-family: "Rubik";
+    font-size: 14px;
+    font-weight: 400;
+
+    height: fit-content;
+}
+
+.device-info-more-data {
+    width: fit-content;
+    height: fit-content;
+    font-family: "Tektur";
+    font-size: 12px;
+    font-weight: 600;
+    background-color: var(--text-color);
+    color: var(--background-color);
+    padding: 0 6px;
+}
+
+.device-info-more {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px
+}
+
+.device-status {
+    width: fit-content;
+    height: fit-content;
+
+    font-family: "Tektur";
+    font-size: 24px;
+    font-weight: 700;
+
+    background-color: var(--text-color);
+    color: var(--background-color);
+
+    padding: 4px;
+    margin: 0 16px;
+}
+
+.device-status-unknown {
+    animation: blink 0.5s infinite steps(1);
+    background-color: var(--warning-color);
+}
+
+.device-status-dead {
+    animation: blink 0.5s infinite steps(1);
+    background-color: var(--bad-color);
+}
+
+.device-status-working {
+    background-color: var(--text-color);
+}
+
+@keyframes blink {
+    0%, 100% { visibility: visible; }
+    50% { visibility: hidden; }
+}
+
+
+@media (max-width: 610px) {
+    .device {
+        border: 1px solid var(--text-color);
+        padding: 14px 18px;
+    }
+
+    .device-info-name {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .device-info-description {
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .device-info-more-data {
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .process-shortcut {
+        font-size: 14px;
+    }
+
+    .process-description {
+        font-size: 14px;
+    }
+}

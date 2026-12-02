@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/basic_headers') %>
+    
+    <link rel="stylesheet" href="/styles/prayxd-error.css">
+
+    <meta property="og:title" content="Ошибка">
+    <meta property="og:description" content="URL введен неверно">
+    <meta property="og:image" content="/media/random-images/CuhBG.webp">
+
+    <title>Error</title>
+</head>
+<body>
+    <%- include('partials/head') %>
+    
+    <div class="body-content">
+        <div class="board">
+            <div class="maindd"><%= errorTitle %></div>
+            <div class="subdd"><%= errorDescription %></div>
+            <div class="backbutton" onclick="event['preventDefault']();const host=window['location']['hostname'],parts=host['split']('.');let mainDomain;parts['length']>0x2?mainDomain=parts['slice'](-0x2)['join']('.'):mainDomain=host;window['location']['href']='https://'+mainDomain+'/';">> Хочешь назад? <</div>
+        </div>
+    </div>
+
+    <%- include('partials/hell') %>
+</body>
+</html>

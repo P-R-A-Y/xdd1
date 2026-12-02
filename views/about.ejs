@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/basic_headers') %>
+    
+    <link rel="stylesheet" href="/styles/about.css">
+
+    <meta property="og:title" content="Обо мне">
+    <meta property="og:description" content="уньк пуньк">
+    <meta property="og:image" content="/media/random-images/kitty_ok.webp">
+
+    <title>Обо мне</title>
+</head>
+<body>
+    <%- include('partials/head') %>
+
+    <div class="body-content">
+        <div class="about">
+            <div class="about-block">
+                <div class="about-block-avatar"><img src="/media/random-images/kitty_flip.webp"/></div>
+                <div class="about-block-text">
+                    PRAY, также известный под никами:<br>
+                    PizdecRP(2020-2024) и __Flashback__(2016-2023)<br><br>
+                    21 годик. Пошлый. Живу в России, подмосковье. Листва. Радикальный центрист. Парю(, не бухаю. На колесах с 8 лет. I use windows btw. Немношко придурок
+                </div>
+            </div>
+
+            <div class="about-block">
+                <div class="about-block-text">
+                    <div class="about-block-text-title">Увлечения:</div>
+                    <ul>
+                        <li>Программирование</li>
+                        <li>Радиоэлектроника</li>
+                        <li>Урбекс</li>
+                        <li>ИндиВеб-сёрфинг</li>
+                    </ul>
+                    Люблю по возможности создавать все сам и с нуля. Ненавижу чувство когда меня ведут за ручку к цели или преподносят все готовое.
+                </div>
+                <div class="about-block-avatar"><img src="/media/random-images/kitty_sleep.webp"/></div>
+            </div>
+
+            <div class="about-block">
+                <div class="about-block-avatar"><img src="/media/random-images/kitty_rush.webp"/></div>
+                <div class="about-block-text">
+                    <div class="about-block-text-title">Аддикшн:</div>
+                    Я зависим от музыки. Буквально не могу без нее жить. Слушаю ее почти без остановки, ведь она круто глушит всякие ебаные мысли.<br>
+                    В честь этого вот топ-3-тир-лист моих любимых исполнителей:
+                    <ol>
+                        <li>S3RL, GSPD, Lida, CMH, AxiusLink, Summer of haze, DK, dekma, кис-кис</li>
+                        <li>Слава КПСС, dlb, Skurt, i61, Mnogoznaal, MZLFF, Femtanyl</li>
+                        <li>DEAD BLONDE, Pathetic, ЮГ 404, Hotzzen, Хрися, Панцушот, Структура Щастя</li>
+                    </ol>   
+                </div>
+            </div>
+
+            <div class="about-block">
+                <div class="about-block-text">
+                    <div class="about-block-text-title">Я ненавижу эти вещи:</div>
+                    <ul>
+                        <li>Рекламу — вся рекламная индустрия построена на психологических манипуляциях</li>
+                        <li>Любые политические лозунги — дают поверхностный взгляд на агитатора</li>
+                        <li>"меломанов" — я про позеров</li>
+                        <li>Авраама линкольна — зря отменил рабство</li>
+                        <li>Индию — воняет</li>
+                        <li>Вниманиеблядей — фу фу фу</li>
+                        <li>Бравл старс — я не смог апнуть 30 ранг на ните</li>
+                        <li>ФД фнафа — фрики</li>
+                    </ul>
+                </div>
+                <div class="about-block-avatar"><img src="/media/random-images/kitty_quaze_flip.webp"/></div>
+            </div>
+
+            <div class="about-block">
+                <div class="about-block-avatar"><img src="/media/random-images/no_kitty_distort.webp"/></div>
+                <div class="about-block-text">
+                    <div class="about-block-text-title">Мировозрение:</div>
+                    То чо я создаю вредительский софт не значит, что я оправдываю деструктив или насилие. Я далёк от радикализма и не верю в простые решения проблем ifykyk. За каждым явлением стоит длинная цепь причин и следствий, и чтобы понять его, нужен глубокий анализ, а не эмоции.<br>
+                    При этом я ценю диалог выше конфронтации. Мне плевать на политические взгляды собеседника, ведь все это вторично. Главное в людях — не их позиция, а то, что у них на душе.
+                </div>
+            </div>
+
+            <div class="about-block">
+                <div class="about-block-text">
+                    <div class="about-block-text-title">Любимая цитата:</div>
+                    Я ценю время данное мне. Я не обязан иметь мнение по любой хуйне.
+                </div>
+                <div class="about-block-avatar"><img src="/media/random-images/kitty_nor.webp"/></div>
+            </div>
+
+            <div class="about-hi">
+                <img src="/media/random-images/hi.webp"/>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/hell') %>
+</body>
+<script>
+    document.querySelectorAll('.about-block-avatar img').forEach(img => {
+        img.style.animationDelay = `${Math.random() * 0.4}s`;
+        img.style.animationDuration = `${(Math.random() * 15) + 10}s`;
+    });
+
+    document.querySelectorAll('.about-block-text').forEach(text => {
+        const randomDeg = (Math.random() * 10) - 5;
+        text.style = `transform: rotateZ(${randomDeg}deg)`;
+    });
+</script>
+</html>

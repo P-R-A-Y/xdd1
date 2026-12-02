@@ -1,0 +1,14 @@
+<% let i = 0; %>
+<% devlogs.forEach(log => { %>
+    <div class="devlog-log <% if (i % 2 == 0) { %> devlog-right <% } %>">
+    <div class="devlog-log-roadpoint"></div>
+    <div class="log-title">
+        <div class="log-title-date"><%= log.date %></div>
+        <div class="log-title-delimiter">•</div>
+        <div class="log-title-name"><%= log.name %></div>
+    </div>
+    <div class="log-description"><%- log.text %></div>
+    <div class="log-badges"></div>
+</div>
+<% i++; %>
+<% }); %>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/basic_headers') %>
+    
+    <link rel="stylesheet" href="/styles/basement.css">
+
+    <meta property="og:title" content="Подвал">
+    <meta property="og:description" content="Тут сыро и холодно">
+    <meta property="og:image" content="/media/random-images/7tv_kekekw.avif">
+
+    <title>Подвал</title>
+</head>
+<body>
+    <%- include('partials/head') %>
+
+    <div class="body-content">
+        <% if (isAdmin) { %>
+            <script>
+                async function addButton(site, button) {
+                    const response = await fetch('/add-site-button', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+                        body: JSON.stringify({ siteUrl: site, buttonUrl: button })
+                    });
+                }
+            </script>
+            <form class="add-button">
+                <input type="url" placeholder="site url" id="siteUrl">
+                <input type="url" placeholder="button url" id="buttonUrl">
+                <input type="submit" value="Add button" onclick="addButton(siteUrl.value, buttonUrl.value);">
+            </form>
+        <% } else { %>
+            <!-- если ты видишь эту надпись, значит у тебя нет доступа к админке -->
+        <% } %>
+        <a style="margin: 0 auto 40px auto;" href="https://pray-xdd.ru"><img src="/media/random-images/widebanner.gif" width="256px" height="auto" /></a>
+        <div class="basement-partition">
+            <p class="part-title">Крутые сайты</p>
+            <div class="link-list" style="margin-bottom: 28px;">
+                <% let i = 0; %>
+                <% sites.forEach(site => { %>
+                    <a href=<%= site.site_url %>>
+                        <img src=<%= site.site_button_url %> alt="can't load a banner" />
+                    </a>
+                <% i++; %>
+                <% }); %>
+            </div>
+
+            <!--p class="part-title">Моя кнопачка</p>
+            <div class="link-list" style="margin: 6px auto;">
+                <a href="https://pray-xdd.ru">
+                    <img src="https://pray-xdd.ru/media/random-images/button.gif" alt="dead server xd" />
+                </a>
+            </div>
+            <center>
+                <textarea id="buttoncode" rows="4" cols="50">
+<a href="https://pray-xdd.ru">
+    <img src="https://pray-xdd.ru/media/random-images/button.gif" alt="dead server xd" />
+</a></textarea>
+            </center>
+            <p>Используйте прямую ссылку (hotlink) на gif файл кнопки, она будет меняться.</p-->
+        </div>
+        
+        <center>
+            <iframe src="https://webtiles.kicya.net/e/pray-xdd.ru?dark=true" width="250" height="270" frameborder="0"></iframe>
+        </center>
+        <canvas id="c" width="200px" height="200px"></canvas>
+        <img id="i" src="/media/random-images/salmon.gif" width="200px" height="auto" style="margin-top: 50px;">
+        ласось
+    </div>
+
+    <%- include('partials/hell') %>
+    
+    <script>
+        
+const gl = document.getElementById("c").getContext("webgl");
+
+function createShader(type) {
+    return (src) => {
+        const shd = gl.createShader(type);
+        gl.shaderSource(shd, src);
+        gl.compileShader(shd);
+        if (gl.getShaderParameter(shd, gl.COMPILE_STATUS)) return shd;
+        throw new Error(gl.getShaderInfoLog(shd));
+    };
+}
+
+const vsShd = createShader(gl.VERTEX_SHADER);
+const fsShd = createShader(gl.FRAGMENT_SHADER);
+
+function createProg(vs, fs) {
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (gl.getProgramParameter(prog, gl.LINK_STATUS)) return prog;
+    throw new Error(gl.getProgramInfoLog(prog));
+}
+
+const vshd = vsShd`
+precision mediump float;
+attribute vec4 pos;
+attribute vec2 uv;
+varying vec2 uv_;
+uniform mat4 mat;
+void main() {
+    gl_Position = mat * pos;
+    uv_ = uv;
+}
+`;
+
+const fshd = fsShd`
+precision mediump float;
+varying vec2 uv_;
+
+uniform sampler2D tex;
+
+void main() {
+    // gl_FragColor = vec4(1. + uv.x * 0.);
+    // gl_FragColor = vec4(uv_,0,1);
+    gl_FragColor = texture2D(tex, uv_);
+}
+`;
+
+function mmul(a, b) {
+    const c = new Float32Array(16);
+    for (let i = 0; i < 4; i++) {
+        for (let o = 0; o < 4; o++) {
+            let sum = 0.;
+            for (let m = 0; m < 4; m++) {
+                sum += b[i*4+m] * a[m*4+o];
+            }
+            c[i*4+o] = sum;
+        }
+    }
+    return c;
+}
+
+function rotm(i, o, a) {
+    const c = Math.cos(a);
+    const s = Math.sin(a);
+    const res = new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
+    res[i*5] = c;
+    res[o*5] = c;
+    res[i*4+o] = s;
+    res[o*4+i] = -s;
+    return res;
+}
+
+function persp(asp, fov, l, h) {
+    return new Float32Array([
+        fov/asp, 0  , 0            , 0,
+        0      , fov, 0            , 0,
+        0      , 0  , (l+h)/(h-l)  , 1,
+        0      , 0  , 2*(l*h)/(l-h), 0,
+    ]);
+}
+
+function translate(x,y,z) {
+    return new Float32Array([
+        1,0,0,0,
+        0,1,0,0,
+        0,0,1,0,
+        x,y,z,1,
+    ]);
+}
+
+const prog = createProg(vshd, fshd);
+
+let cube_arr = [];
+
+function quad(a,b,c,d) {
+    cube_arr.push(...a,...b,...c,...a,...c,...d);
+}
+
+function plane(ia,ib,ic,f,c) {
+    let a=[[0,0,0],[0,0,0],[0,0,0],[0,0,0]];
+    const q = f?3:1;
+    const w = f?1:3;
+    a[0][ia] = -1;
+    a[q][ia] =  1;
+    a[2][ia] =  1;
+    a[w][ia] = -1;
+    a[0][ib] = -1;
+    a[q][ib] = -1;
+    a[2][ib] =  1;
+    a[w][ib] =  1;
+    a[0][ic] = c;
+    a[1][ic] = c;
+    a[2][ic] = c;
+    a[3][ic] = c;
+    quad(...a);
+}
+
+plane(0,1,2,0,-1);
+plane(0,1,2,1,1);
+plane(1,2,0,0,-1);
+plane(1,2,0,1,1);
+plane(2,0,1,0,-1);
+plane(2,0,1,1,1);
+
+for (let i = 0; i < 6; i++) {
+    quad([0,0],[1,0],[1,1],[0,1]);
+}
+
+const buf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Int8Array(cube_arr), gl.STATIC_DRAW);
+
+const posloc = gl.getAttribLocation(prog, "pos");
+const uvloc = gl.getAttribLocation(prog, "uv");
+const matloc = gl.getUniformLocation(prog, "mat");
+
+gl.enableVertexAttribArray(posloc);
+gl.vertexAttribPointer(posloc, 3, gl.BYTE, false, 3, 0);
+gl.enableVertexAttribArray(uvloc);
+gl.vertexAttribPointer(uvloc, 2, gl.BYTE, false, 2, 3*36);
+gl.cullFace(gl.BACK);
+gl.enable(gl.CULL_FACE);
+gl.useProgram(prog);
+gl.clearColor(0,0,0,0);
+
+function frame(t) {
+    t /= 1000;
+
+    const rect = c.getBoundingClientRect();
+    const nw = rect.width * devicePixelRatio * 1;
+    const nh = rect.height * devicePixelRatio * 1;
+    if (c.width != nw || c.height != nh) {
+        c.width = nw;
+        c.height = nh;
+    }
+    gl.viewport(0, 0, c.width, c.height);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+
+    let mat = new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
+    mat = mmul(rotm(0,1,t),mat);
+    mat = mmul(rotm(1,2,t*1.3),mat);
+    mat = mmul(rotm(0,2,t*1.5),mat);
+    mat = mmul(translate(0,0,5),mat);
+    mat = mmul(persp(c.width/c.height, 2, 0.1, 10),mat);
+
+    gl.uniformMatrix4fv(matloc, false, mat);
+    gl.drawArrays(gl.TRIANGLES, 0, 6*6);
+
+    requestAnimationFrame(frame);
+}
+
+const i = new Image();
+i.onload = () => {
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i);
+    frame(performance.now());
+};
+i.src = '/media/random-images/TAIdiNahuy.jpg';
+
+    </script>
+</body>
+</html>

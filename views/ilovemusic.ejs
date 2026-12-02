@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/basic_headers') %>
+
+    <link rel="stylesheet" href="/styles/plans.css">
+
+    <meta property="og:title" content="Любимые исполнители">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="/media/random-images/7tv_agaAdun.webp">
+
+    <title>Мои любимые исполнители</title>
+</head>
+<body>
+    <%- include('partials/head') %>
+
+    <div class="body-content">
+        <div class="ghost-element" style="height: 800px;"></div>
+        <div class="disc-container">
+            <div id="circleList" class="disc-list">
+                <div>Элемент 1</div>
+                <div>Элемент 2</div>
+                <div>Элемент 3</div>
+                <div>Элемент 4</div>
+                <div>Элемент 5</div>
+                <div>Элемент 6</div>
+                <div>Элемент 2</div>
+                <div>Элемент 3</div>
+                <div>Элемент 4</div>
+                <div>Элемент 5</div>
+                <div>Элемент 6</div>
+                <div>Элемент 2</div>
+                <div>Элемент 3</div>
+                <div>Элемент 4</div>
+                <div>Элемент 5</div>
+                <div>Элемент 6</div>
+            </div>
+            
+            <div class="disc-center"></div>
+        </div>
+                
+    </div>
+    
+    <%- include('partials/hell') %>
+</body>
+
+<style>
+  .disc-container {
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    left: -50%;
+    
+    border: solid 6px var(--text-color);
+    border-radius: 100%;
+    
+    overflow-x: hidden;
+  }
+
+  .disc-list {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+  }
+
+  .disc-list > div {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    padding: 8px 16px;
+    cursor: default;
+    transition: all 0.2s;
+  }
+  
+  .disc-list > div:hover {
+    border-bottom: solid 1.6px var(--text-color);
+    transform: translate(-50%, -50%) scale(2);
+    z-index: 10;
+  }
+
+  .disc-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background: var(--background-color);
+    border-radius: 50%;
+    border: solid 30px var(--text-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
+
+<script>
+  function arrangeInCircle() {
+    const list = document.getElementById('circleList');
+    const items = list.children;
+    const count = items.length;
+    const radius = 300;
+    
+    const angleStep = (2 * Math.PI) / count;
+    
+    for (let i = 0; i < count; i++) {
+      const angle = (i * angleStep) - (Math.PI / 2); 
+      
+      const x = radius * Math.cos(angle);
+      const y = radius * Math.sin(angle);
+      
+      const item = items[i];
+      item.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotate(${angle}rad)`;
+      item.style.rotate
+    }
+  }
+
+  window.addEventListener('load', arrangeInCircle);
+  window.addEventListener('resize', arrangeInCircle);
+</script>

@@ -1,0 +1,6 @@
+<% galery.forEach(photo => { %>
+    <div class="project-galery-photo">
+        <img class="galery-photo-image zoomable" src="/media/shimmer/<%= photo.file %>" />
+        <div class="galery-photo-title"><%= photo.title %></div>
+    </div>
+<% }); %>

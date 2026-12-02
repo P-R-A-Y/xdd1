@@ -1,0 +1,6 @@
+node_modules/
+statics/data
+statics/media
+views/bsdopedia
+.vscode/
+hooks/
